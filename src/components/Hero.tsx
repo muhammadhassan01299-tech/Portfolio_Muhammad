@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Github, Linkedin, Mail, Phone, ChevronDown, MapPin } from 'lucide-react';
+import profilePic from '../assets/profile.jpg';
 
 const ROLES = [
   'Backend Developer',
@@ -148,11 +149,13 @@ export default function Hero() {
 
               {/* Central glowing sphere */}
               <div className="hero-sphere">
-                <div className="sphere-inner">
-                  <div className="sphere-text">
-                    <div className="text-4xl font-black text-white">MWH</div>
-                    <div className="text-xs text-cyan-300 mt-1 tracking-widest">BACKEND DEV</div>
-                  </div>
+                <div className="sphere-inner" />  {/* rotating glow background */}
+                <div className="absolute inset-0 rounded-full overflow-hidden flex items-center justify-center">
+                  <img
+                    src={profilePic}
+                    alt="Muhammad Wali Hassan"
+                    className="w-full h-full object-cover rounded-full"
+                  />
                 </div>
               </div>
 
