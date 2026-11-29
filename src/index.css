@@ -176,7 +176,7 @@ body {
 
 .hero-sphere {
   position: absolute;
-  inset: 45px;   /* pehle 60px tha, kam kiya to circle bara ho gaya */
+  inset: 60px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 35% 35%, rgba(6,182,212,0.4), rgba(59,130,246,0.2), rgba(2,8,23,0.8));
   border: 1px solid rgba(6,182,212,0.3);
@@ -190,13 +190,13 @@ body {
 }
 
 .sphere-inner {
-  width: 150%;
-  height: 150%;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: sphere-rotate 7s linear infinite;
+  animation: sphere-rotate 8s linear infinite;
   background: conic-gradient(from 0deg, transparent, rgba(6,182,212,0.1), transparent, rgba(59,130,246,0.08), transparent);
 }
 
@@ -262,7 +262,7 @@ body {
   left: 50%;
   font-size: 10px;
   font-weight: 800;
-  color: #36b2c5;
+  color: #22d3ee;
   padding: 5px 10px;
   border-radius: 9999px;
   background: rgba(6,182,212,0.12);

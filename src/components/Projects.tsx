@@ -1,8 +1,39 @@
 import { useInView } from '../hooks/useInView';
 import { SectionHeader } from './About';
-import { ExternalLink, Github, Server, Database, Zap, Bot } from 'lucide-react';
+import { ExternalLink, Github, Server, Database, Zap, Bot, Calculator, Download } from 'lucide-react';
 
-const PROJECTS = [
+const CALCVERSE_REPO = 'https://github.com/muhammadhassan01299-tech/calculator-app';
+// Upload the APK as a GitHub Release asset named exactly "CalcVerse.apk" and this link always serves the newest one.
+const CALCVERSE_APK = `${CALCVERSE_REPO}/releases/latest/download/CalcVerse.apk`;
+
+interface Project {
+  icon: typeof Server;
+  title: string;
+  desc: string;
+  tags: string[];
+  color: string;
+  border: string;
+  iconColor: string;
+  glow: string;
+  github?: string;
+  download?: string;
+  featured?: boolean;
+}
+
+const PROJECTS: Project[] = [
+  {
+    icon: Calculator,
+    title: 'CalcVerse — Android Calculator Suite',
+    desc: 'Native Android app with 17 calculators: math, physics & space, finance & zakat, health, chemistry, 2D/3D graphing, voice assistant and a Khata business ledger with reports. Works fully offline.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Room', 'Android'],
+    color: 'from-fuchsia-500/20 to-violet-600/20',
+    border: 'border-fuchsia-500/30',
+    iconColor: 'text-fuchsia-400',
+    glow: 'shadow-fuchsia-500/10',
+    github: CALCVERSE_REPO,
+    download: CALCVERSE_APK,
+    featured: true,
+  },
   {
     icon: Server,
     title: 'FastAPI REST Backend',
@@ -65,7 +96,7 @@ const PROJECTS = [
   },
 ];
 
-function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { ref, inView } = useInView();
 
   return (
@@ -81,9 +112,21 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: n
           <project.icon size={22} className={project.iconColor} />
         </div>
         <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <button className={`p-2 rounded-lg glass-card border ${project.border} text-white/60 hover:text-white transition-colors`}>
-            <Github size={16} />
-          </button>
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} on GitHub`}
+              className={`p-2 rounded-lg glass-card border ${project.border} text-white/60 hover:text-white transition-colors`}
+            >
+              <Github size={16} />
+            </a>
+          ) : (
+            <button className={`p-2 rounded-lg glass-card border ${project.border} text-white/60 hover:text-white transition-colors`}>
+              <Github size={16} />
+            </button>
+          )}
           <button className={`p-2 rounded-lg glass-card border ${project.border} text-white/60 hover:text-white transition-colors`}>
             <ExternalLink size={16} />
           </button>
@@ -105,6 +148,20 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: n
           </span>
         ))}
       </div>
+
+      {project.download && (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={project.download}
+            download="CalcVerse.apk"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white text-sm font-bold shadow-lg shadow-fuchsia-500/20 hover:brightness-110 hover:scale-[1.03] transition-all duration-300"
+          >
+            <Download size={16} />
+            Download APK
+          </a>
+          <span className="text-[11px] text-white/40">Android 7.0+ · Free</span>
+        </div>
+      )}
     </div>
   );
 }
